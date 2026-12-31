@@ -1,0 +1,96 @@
+name: Deploy Site & Build Windows EXE
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages-and-exe
+  cancel-in-progress: false
+
+jobs:
+  # 1) Automatically deploy the live website to GitHub Pages
+  deploy-pages:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Prepare static site folder
+        run: |
+          mkdir -p _site
+          cp index.html download.html manifest.json sw.js .nojekyll _site/
+          cp -r css js _site/
+          if [ -d assets ]; then cp -r assets _site/; fi
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
+
+  # 2) Automatically build the Windows .exe installer & publish to GitHub Releases
+  build-windows-exe:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Stage web assets into electron/web
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path electron/web | Out-Null
+          Copy-Item index.html, download.html, manifest.json, sw.js -Destination electron/web/ -Force
+          Copy-Item css, js -Destination electron/web/ -Recurse -Force
+          if (Test-Path assets) { Copy-Item assets -Destination electron/web/ -Recurse -Force }
+
+      - name: Install Electron dependencies
+        working-directory: electron
+        run: npm install
+
+      - name: Build Windows Setup EXE
+        working-directory: electron
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: false
+        run: npm run build
+
+      - name: Verify installer filename
+        shell: pwsh
+        run: |
+          Get-ChildItem -Path electron/dist -Filter "*.exe" | Format-Table Name, Length
+          if (-not (Test-Path "electron/dist/PizzayaCrepePOS-Setup.exe")) {
+            $exe = Get-ChildItem -Path electron/dist -Filter "*Setup*.exe" | Select-Object -First 1
+            if ($exe) { Copy-Item $exe.FullName "electron/dist/PizzayaCrepePOS-Setup.exe" -Force }
+          }
+
+      - name: Publish EXE to GitHub Release (latest)
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v2.0.0
+          name: "بيتزايا وكريب POS — نسخة الويندوز v2.0.0"
+          body: |
+            تحميل مباشر لتطبيق الديسكتوب (**PizzayaCrepePOS-Setup.exe**).
+            يعمل أوفلاين بالكامل على Windows 10 / 11 (64-bit).
+          files: |
+            electron/dist/PizzayaCrepePOS-Setup.exe
+          make_latest: true
