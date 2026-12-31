@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>تحميل تطبيق الديسكتوب (.exe) — بيتزايا وكريب</title>
+  <link rel="icon" type="image/jpeg" href="assets/logo.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <style>
+    .dl-wrap { max-width: 980px; margin: 0 auto; padding: 28px 18px 64px; }
+    .dl-hero {
+      background: radial-gradient(circle at top left, rgba(245, 158, 11, 0.25), transparent 45%),
+                  linear-gradient(135deg, #0f172a 0%, #064e3b 65%, #065f46 100%);
+      color: #fff;
+      border-radius: 24px;
+      padding: 38px 32px;
+      display: grid;
+      grid-template-columns: 1.4fr 0.8fr;
+      gap: 28px;
+      align-items: center;
+      box-shadow: 0 20px 44px rgba(15, 23, 42, 0.22);
+    }
+    .dl-badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 5px 12px; border-radius: 999px;
+      background: rgba(16, 185, 129, 0.22); border: 1px solid rgba(16, 185, 129, 0.55);
+      color: #a7f3d0; font-size: 12px; font-weight: 700; margin-bottom: 12px;
+    }
+    .dl-title { font-size: 32px; font-weight: 800; line-height: 1.25; margin-bottom: 10px; }
+    .dl-desc { font-size: 14.5px; color: #d1fae5; line-height: 1.7; margin-bottom: 22px; }
+    .dl-btn-main {
+      display: inline-flex; align-items: center; gap: 12px;
+      padding: 14px 26px; border-radius: 14px; border: none;
+      background: #10b981; color: #fff; font-weight: 800; font-size: 16px;
+      text-decoration: none;
+      box-shadow: 0 10px 24px rgba(16, 185, 129, 0.35);
+      transition: transform 0.14s, background 0.15s;
+    }
+    .dl-btn-main:hover { background: #059669; transform: translateY(-2px); }
+    .dl-btn-sub {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 14px 20px; border-radius: 14px;
+      border: 1px solid rgba(255,255,255,0.3); background: rgba(255,255,255,0.1);
+      color: #fff; font-weight: 700; font-size: 14px; text-decoration: none;
+    }
+    .dl-btn-sub:hover { background: rgba(255,255,255,0.2); }
+    .dl-logo-box {
+      width: 196px; height: 196px; margin: 0 auto; border-radius: 50%;
+      overflow: hidden; border: 4px solid rgba(245, 158, 11, 0.72);
+      background: #0f172a; box-shadow: 0 18px 36px rgba(0,0,0,0.4);
+      display: grid; place-items: center; font-size: 72px;
+    }
+    .dl-logo-box img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.38); display: block; }
+    .dl-meta { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 16px; font-size: 12.5px; color: #cbd5e1; }
+    .dl-features { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 24px; }
+    .dl-step-num {
+      width: 30px; height: 30px; border-radius: 50%;
+      background: var(--primary); color: #fff; font-weight: 800;
+      display: grid; place-items: center; flex-shrink: 0;
+    }
+    .dl-status-box {
+      margin-top: 14px; padding: 10px 14px; border-radius: 10px;
+      background: rgba(255,255,255,0.1); border: 1px dashed rgba(255,255,255,0.28);
+      font-size: 12.5px; color: #fde68a;
+    }
+    @media (max-width: 760px) {
+      .dl-hero { grid-template-columns: 1fr; text-align: center; padding: 26px 20px; }
+      .dl-title { font-size: 24px; }
+      .dl-features { grid-template-columns: 1fr; }
+      .dl-meta, .dl-actions { justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+  <header class="store-nav">
+    <div class="store-nav-inner">
+      <a href="index.html" class="flex items-center gap-12" style="text-decoration:none;color:#fff">
+        <div class="cust-logo-wrap">
+          <img class="cust-logo" src="assets/logo.jpg" alt="بيتزايا وكريب" onerror="this.parentElement.style.display='none'" />
+        </div>
+        <div>
+          <div class="store-brand-name">بيتزايا وكريب</div>
+          <div class="store-brand-sub">مركز تحميل تطبيق سطح المكتب</div>
+        </div>
+      </a>
+      <div class="flex items-center gap-8">
+        <a href="index.html" class="store-nav-btn" style="text-decoration:none">🍔 واجهة الطلبات</a>
+        <a href="index.html#login" class="store-staff-btn" style="text-decoration:none">🔐 دخول الإدارة</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="dl-wrap">
+    <section class="dl-hero">
+      <div>
+        <div class="dl-badge">💻 Windows 10 / 11 • 64-bit • نسخة رسمية مستقلة</div>
+        <h1 class="dl-title">حمّل تطبيق<br/>بيتزايا وكريب POS (.exe)</h1>
+        <p class="dl-desc">
+          ثبّت النظام مباشرة على كمبيوتر الكاشير أو اللابتوب — يفتح في نافذة تطبيق مستقلة بدون متصفح، يحفظ بياناتك محلياً لسنوات عبر قاعدة بيانات <strong>IndexedDB</strong>، ويدعم الشفتات وتعديل الفواتير والطباعة الحرارية.
+        </p>
+
+        <div class="flex flex-wrap gap-12 dl-actions">
+          <a id="exe-download-btn" class="dl-btn-main" href="#" download>
+            <span style="font-size:22px">⬇️</span>
+            <span>
+              <span style="display:block;line-height:1.15">تحميل نسخة Windows (.exe)</span>
+              <span style="display:block;font-size:11.5px;font-weight:600;opacity:0.9">PizzayaCrepePOS-Setup.exe</span>
+            </span>
+          </a>
+          <a id="releases-page-btn" class="dl-btn-sub" href="#" target="_blank" rel="noopener" style="display:none">
+            📦 كل الإصدارات
+          </a>
+          <button id="pwa-install-btn" class="dl-btn-sub" type="button" style="display:none;cursor:pointer">
+            📲 تثبيت مباشر (PWA)
+          </button>
+        </div>
+
+        <div id="dl-status-box" class="dl-status-box" style="display:none"></div>
+
+        <div class="dl-meta">
+          <span>✅ يعمل بدون إنترنت</span>
+          <span>✅ صلاحيات مدير / كاشير / مطبخ</span>
+          <span>✅ شفت صباحي ومسائي + Z-Report</span>
+          <span>✅ اختصار تلقائي على سطح المكتب</span>
+        </div>
+      </div>
+
+      <div class="dl-logo-box">
+        <img src="assets/logo.jpg" alt="بيتزايا وكريب" onerror="this.style.display='none';this.parentElement.textContent='🍕'" />
+      </div>
+    </section>
+
+    <section class="dl-features">
+      <div class="card">
+        <div style="font-size:26px;margin-bottom:8px">⚡</div>
+        <h3 style="font-size:15px;font-weight:800;margin-bottom:4px">تشغيل فوري كبرنامج</h3>
+        <p class="text-muted" style="font-size:13px">افتح الملف <code>PizzayaCrepePOS-Setup.exe</code> وسيتم التثبيت وإنشاء أيقونة على سطح المكتب تلقائياً.</p>
+      </div>
+      <div class="card">
+        <div style="font-size:26px;margin-bottom:8px">🔒</div>
+        <h3 style="font-size:15px;font-weight:800;margin-bottom:4px">حسابات وصلاحيات كاملة</h3>
+        <p class="text-muted" style="font-size:13px">المدير يرى كل البيانات والتقارير، والكاشير والشيف يرون فقط الأقسام المسموحة لهم مع تتبّع كل فاتورة.</p>
+      </div>
+      <div class="card">
+        <div style="font-size:26px;margin-bottom:8px">🧾</div>
+        <h3 style="font-size:15px;font-weight:800;margin-bottom:4px">جاهز للمطاعم والشفتات</h3>
+        <p class="text-muted" style="font-size:13px">طباعة فواتير حرارية 80mm، إغلاق الشفت الصباحي والمسائي، تعديل الفاتورة بسجل مراجعة، ونسخ احتياطي.</p>
+      </div>
+    </section>
+
+    <section class="card mt-20">
+      <div class="card-header"><div class="card-title">📋 خطوات التثبيت والتشغيل</div></div>
+      <div style="display:flex;flex-direction:column;gap:14px">
+        <div class="flex items-center gap-12">
+          <div class="dl-step-num">1</div>
+          <div><strong>اضغط زر «تحميل نسخة Windows (.exe)»</strong> بالأعلى وانتظر اكتمال تحميل <code>PizzayaCrepePOS-Setup.exe</code>.</div>
+        </div>
+        <div class="flex items-center gap-12">
+          <div class="dl-step-num">2</div>
+          <div><strong>شغّل ملف التثبيت</strong> (إذا ظهر تنبيه Windows SmartScreen اضغط <em>More info ← Run anyway</em> لأن البرنامج غير موقّع بشهادة تجارية).</div>
+        </div>
+        <div class="flex items-center gap-12">
+          <div class="dl-step-num">3</div>
+          <div><strong>افتح البرنامج من أيقونة سطح المكتب</strong> — ادخل الإدارة بالحساب الافتراضي <code>admin / admin123</code> وغيّر كلمة المرور فوراً!</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card mt-16" style="background:var(--surface-2)">
+      <div class="card-header"><div class="card-title">💡 متطلبات التشغيل</div></div>
+      <div class="grid-3" style="font-size:13px">
+        <div><strong>نظام التشغيل:</strong> Windows 10 أو 11 (64-bit)</div>
+        <div><strong>الذاكرة / المساحة:</strong> 4GB RAM • ~250MB مساحة فارغة</div>
+        <div><strong>بديل سريع بدون تثبيت:</strong> ملف <code>launch-desktop.bat</code> داخل مجلد المشروع</div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      // Optional manual override if you host on a custom domain instead of github.io
+      var MANUAL_GITHUB_REPO = 'gouyp/pizzaya-crepe-pos';
+
+      function detectGithubRepo() {
+        if (MANUAL_GITHUB_REPO) return MANUAL_GITHUB_REPO;
+        var host = window.location.hostname || '';
+        if (host.endsWith('.github.io')) {
+          var owner = host.replace('.github.io', '');
+          var parts = (window.location.pathname || '/').split('/').filter(Boolean);
+          var repo = parts[0] && parts[0] !== 'download.html' ? parts[0] : (owner + '.github.io');
+          return owner + '/' + repo;
+        }
+        return '';
+      }
+
+      var repo = detectGithubRepo();
+      var exeBtn = document.getElementById('exe-download-btn');
+      var relBtn = document.getElementById('releases-page-btn');
+      var statusBox = document.getElementById('dl-status-box');
+
+      if (repo) {
+        var exeUrl = 'https://github.com/' + repo + '/releases/latest/download/PizzayaCrepePOS-Setup.exe';
+        var relUrl = 'https://github.com/' + repo + '/releases';
+        exeBtn.href = exeUrl;
+        relBtn.href = relUrl;
+        relBtn.style.display = 'inline-flex';
+      } else {
+        // Opened locally or on a custom server without MANUAL_GITHUB_REPO configured
+        exeBtn.href = 'electron/dist/PizzayaCrepePOS-Setup.exe';
+        statusBox.style.display = 'block';
+        statusBox.innerHTML = 'ℹ️ يتم ربط زر الـ <code>.exe</code> تلقائياً بـ <strong>GitHub Releases</strong> فور رفع المشروع على GitHub Pages (يُبنى الملف أوتوماتيكياً عبر GitHub Actions). للتشغيل المحلي الفوري يمكنك استخدام <code>launch-desktop.bat</code>.';
+      }
+
+      // Optional PWA install prompt fallback
+      var deferredPrompt = null;
+      var pwaBtn = document.getElementById('pwa-install-btn');
+      window.addEventListener('beforeinstallprompt', function (e) {
+        e.preventDefault();
+        deferredPrompt = e;
+        pwaBtn.style.display = 'inline-flex';
+      });
+      pwaBtn.addEventListener('click', function () {
+        if (!deferredPrompt) return;
+        deferredPrompt.prompt();
+        deferredPrompt.userChoice.finally(function () {
+          deferredPrompt = null;
+          pwaBtn.style.display = 'none';
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
