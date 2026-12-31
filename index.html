@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>بيتزايا وكريب — نظام إدارة المطعم</title>
+  <link id="app-favicon" rel="icon" type="image/jpeg" href="assets/logo.jpg" />
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#0f172a" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Login Screen (Username & Password Gate) -->
+  <div id="login-screen" class="login-screen" style="display:none">
+    <div class="login-card">
+      <div class="login-lang-row">
+        <button class="lang-btn" onclick="App.toggleLang()" id="login-lang-btn">EN</button>
+      </div>
+      <div class="login-logo-wrap">
+        <img id="login-logo-img" src="assets/logo.jpg" alt="بيتزايا وكريب" onerror="this.style.display='none'" />
+      </div>
+      <h2 id="login-brand-name" class="login-title">بيتزايا وكريب</h2>
+      <p class="login-subtitle" data-i18n="loginSubtitle">سجّل الدخول باسم المستخدم وكلمة المرور</p>
+
+      <form id="login-form" class="login-form" onsubmit="App.handleLogin(event)">
+        <div class="form-group">
+          <label class="form-label" data-i18n="usernameLabel">اسم المستخدم</label>
+          <input id="login-username" class="input" type="text" autocomplete="username" placeholder="admin / cashier" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label" data-i18n="passwordLabel">كلمة المرور</label>
+          <div style="position:relative">
+            <input id="login-password" class="input" type="password" autocomplete="current-password" placeholder="••••••" required style="padding-inline-end:40px" />
+            <button type="button" class="pw-eye-btn" onclick="App.toggleLoginPw()" aria-label="Show password">👁</button>
+          </div>
+        </div>
+        <label class="flex items-center gap-8" style="font-size:12.5px;cursor:pointer;color:var(--text-muted)">
+          <input type="checkbox" id="login-remember" style="accent-color:var(--primary)" />
+          <span data-i18n="rememberMe">تذكّر تسجيل الدخول على هذا الجهاز</span>
+        </label>
+        <div id="login-error" class="login-error" style="display:none"></div>
+        <button type="submit" class="btn btn-primary btn-lg btn-block" data-i18n="loginBtn">تسجيل الدخول</button>
+      </form>
+
+      <details class="login-demo-box">
+        <summary data-i18n="demoAccountsTitle">الحسابات الافتراضية للتجربة (يُنصح بتغييرها بعد البيع)</summary>
+        <div class="login-demo-list">
+          <button type="button" onclick="App.fillDemoLogin('admin','admin123')"><span>👑 المدير:</span><code>admin / admin123</code></button>
+          <button type="button" onclick="App.fillDemoLogin('cashier','1234')"><span>💵 الكاشير:</span><code>cashier / 1234</code></button>
+          <button type="button" onclick="App.fillDemoLogin('chef','1234')"><span>👨‍🍳 الشيف:</span><code>chef / 1234</code></button>
+          <button type="button" onclick="App.fillDemoLogin('waiter','1234')"><span>🪑 المضيف:</span><code>waiter / 1234</code></button>
+        </div>
+      </details>
+
+      <button type="button" class="btn btn-ghost btn-sm btn-block mt-12" onclick="App.openCustomerQr()">
+        ← <span data-i18n="backToStorefront">العودة لواجهة الطلبات (العملاء)</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Main Admin Application Shell -->
+  <div id="app-shell" class="app-shell">
+    <!-- Mobile Sidebar Backdrop -->
+    <div id="sidebar-backdrop" class="sidebar-backdrop" onclick="App.toggleSidebar(false)"></div>
+
+    <!-- Sidebar -->
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-logo" id="brand-logo-wrap">
+          <img id="brand-logo-img" src="assets/logo.jpg" alt="بيتزايا وكريب" onerror="this.style.display='none';document.getElementById('brand-logo-fallback').style.display='block'" />
+          <span id="brand-logo-fallback" style="display:none">🍕</span>
+        </div>
+        <div class="brand-text">
+          <div id="brand-name" class="brand-name">بيتزايا وكريب</div>
+          <div class="brand-sub" data-i18n="appSubtitle">نظام إدارة متكامل</div>
+        </div>
+        <button class="sidebar-close-btn" onclick="App.toggleSidebar(false)" aria-label="Close menu">✕</button>
+      </div>
+
+      <nav class="sidebar-nav" id="sidebar-nav">
+        <button class="nav-item active" data-route="dashboard" onclick="App.navigate('dashboard')">
+          <span class="nav-icon">📊</span>
+          <span class="nav-label" data-i18n="navDashboard">لوحة التحكم</span>
+        </button>
+        <button class="nav-item" data-route="pos" onclick="App.navigate('pos')">
+          <span class="nav-icon">🧾</span>
+          <span class="nav-label" data-i18n="navPos">نقطة البيع (POS)</span>
+        </button>
+        <button class="nav-item" data-route="tables" onclick="App.navigate('tables')">
+          <span class="nav-icon">🪑</span>
+          <span class="nav-label" data-i18n="navTables">إدارة الطاولات</span>
+          <span class="nav-badge" id="badge-tables" style="display:none">0</span>
+        </button>
+        <button class="nav-item" data-route="kds" onclick="App.navigate('kds')">
+          <span class="nav-icon">👨‍🍳</span>
+          <span class="nav-label" data-i18n="navKds">شاشة المطبخ (KDS)</span>
+          <span class="nav-badge warn" id="badge-kds" style="display:none">0</span>
+        </button>
+        <button class="nav-item" data-route="shifts" onclick="App.navigate('shifts')">
+          <span class="nav-icon">🕐</span>
+          <span class="nav-label" data-i18n="navShifts">إدارة وإنهاء الشفت</span>
+          <span class="nav-badge" id="badge-shifts" style="display:none;background:#10b981;color:#fff">●</span>
+        </button>
+        <div class="nav-divider"></div>
+        <button class="nav-item" data-route="menu" onclick="App.navigate('menu')">
+          <span class="nav-icon">🍔</span>
+          <span class="nav-label" data-i18n="navMenu">قائمة الطعام</span>
+        </button>
+        <button class="nav-item" data-route="inventory" onclick="App.navigate('inventory')">
+          <span class="nav-icon">📦</span>
+          <span class="nav-label" data-i18n="navInventory">المخزون والمصروفات</span>
+          <span class="nav-badge danger" id="badge-inventory" style="display:none">0</span>
+        </button>
+        <button class="nav-item" data-route="reports" onclick="App.navigate('reports')">
+          <span class="nav-icon">📈</span>
+          <span class="nav-label" data-i18n="navReports">التقارير والفواتير</span>
+        </button>
+        <button class="nav-item" data-route="qr" onclick="App.navigate('qr')">
+          <span class="nav-icon">📱</span>
+          <span class="nav-label" data-i18n="navQr">منيو QR للعملاء</span>
+        </button>
+        <div class="nav-divider"></div>
+        <button class="nav-item" data-route="settings" onclick="App.navigate('settings')">
+          <span class="nav-icon">⚙️</span>
+          <span class="nav-label" data-i18n="navSettings">الإعدادات</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="role-card">
+          <div class="role-avatar" id="role-avatar">م</div>
+          <div class="role-info">
+            <div class="role-name" id="current-user-name">مدير النظام</div>
+            <div class="role-label" id="current-role-label">صلاحية كاملة</div>
+          </div>
+        </div>
+        <button class="btn-sidebar-action" id="btn-sidebar-qr" onclick="App.openCustomerQr()" title="Open Customer QR Menu">
+          <span>↗</span> <span data-i18n="openCustomerMenu">معاينة منيو العملاء</span>
+        </button>
+        <a class="btn-sidebar-action" href="download.html" style="text-decoration:none">
+          <span>💻</span> <span>تحميل تطبيق Windows (.exe)</span>
+        </a>
+        <button class="btn-sidebar-action btn-logout" onclick="App.logout()">
+          <span>🚪</span> <span data-i18n="logoutBtn">تسجيل الخروج</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <div class="main-wrapper">
+      <header class="topbar">
+        <div class="topbar-start">
+          <button class="menu-toggle-btn" onclick="App.toggleSidebar(true)" aria-label="Open menu">☰</button>
+          <div>
+            <h1 id="page-title" class="page-title">لوحة التحكم</h1>
+            <div id="page-subtitle" class="page-subtitle">ملخص أداء المطعم والطلبات النشطة</div>
+          </div>
+        </div>
+
+        <div class="topbar-end">
+          <div class="live-clock" id="live-clock">--:--:--</div>
+          <button class="icon-btn" id="btn-sound" onclick="App.toggleSound()" title="تنبيه الصوت">🔔</button>
+          <button class="icon-btn" onclick="App.toggleTheme()" title="الوضع الليلي / النهاري" id="btn-theme">🌙</button>
+          <button class="lang-btn" onclick="App.toggleLang()" id="btn-lang">EN</button>
+          <button class="btn btn-primary btn-sm hide-mobile" id="topbar-new-order" onclick="App.navigate('pos')">
+            <span>+</span> <span data-i18n="newOrder">طلب جديد</span>
+          </button>
+        </div>
+      </header>
+
+      <main id="view-container" class="view-container"></main>
+    </div>
+  </div>
+
+  <!-- Standalone Customer QR Menu Container -->
+  <div id="customer-qr-shell" class="customer-qr-shell" style="display:none"></div>
+
+  <!-- Shared Modal Root -->
+  <div id="modal-root" class="modal-backdrop" style="display:none" onclick="UI.onBackdropClick(event)">
+    <div id="modal-dialog" class="modal-dialog" role="dialog" aria-modal="true">
+      <div class="modal-header">
+        <h3 id="modal-title" class="modal-title"></h3>
+        <button class="modal-close" onclick="UI.closeModal()" aria-label="Close">✕</button>
+      </div>
+      <div id="modal-body" class="modal-body"></div>
+      <div id="modal-footer" class="modal-footer"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notifications -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- Dedicated Print Area (Receipts & QR Cards) -->
+  <div id="print-area" class="print-area"></div>
+
+  <!-- Scripts (Classic order for seamless file:// and http:// compatibility) -->
+  <script src="js/store.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/views/dashboard.js"></script>
+  <script src="js/views/pos.js"></script>
+  <script src="js/views/tables.js"></script>
+  <script src="js/views/kds.js"></script>
+  <script src="js/views/shifts.js"></script>
+  <script src="js/views/menu.js"></script>
+  <script src="js/views/inventory.js"></script>
+  <script src="js/views/reports.js"></script>
+  <script src="js/views/qr.js"></script>
+  <script src="js/views/settings.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
