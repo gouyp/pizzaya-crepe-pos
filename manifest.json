@@ -1,0 +1,20 @@
+{
+  "name": "بيتزايا وكريب — نظام إدارة المطعم",
+  "short_name": "بيتزايا وكريب",
+  "description": "نظام نقاط البيع وإدارة مطعم بيتزايا وكريب بالكامل",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "any",
+  "dir": "rtl",
+  "lang": "ar",
+  "background_color": "#0f172a",
+  "theme_color": "#0f172a",
+  "icons": [
+    {
+      "src": "assets/logo.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg",
+      "purpose": "any maskable"
+    }
+  ]
+}
