@@ -1,0 +1,6 @@
+electron/node_modules/
+electron/dist/
+electron/web/
+*.log
+.DS_Store
+Thumbs.db
