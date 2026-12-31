@@ -1,0 +1,49 @@
+{
+  "name": "pizzaya-crepe-pos",
+  "productName": "Pizzaya & Crepe POS",
+  "version": "2.0.0",
+  "description": "Desktop POS & Restaurant Management System for بيتزايا وكريب",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder --win --publish never"
+  },
+  "devDependencies": {
+    "electron": "^31.0.0",
+    "electron-builder": "^24.13.3"
+  },
+  "build": {
+    "appId": "com.pizzayacrepe.pos",
+    "productName": "PizzayaCrepePOS",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "web/**/*"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "artifactName": "PizzayaCrepePOS-Setup.exe"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "بيتزايا وكريب POS",
+      "installerLanguages": [
+        "ar",
+        "en_US"
+      ]
+    }
+  }
+}
